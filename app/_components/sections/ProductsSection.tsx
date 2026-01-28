@@ -9,8 +9,6 @@ import {
 } from "../../../graphql/products";
 import { Section } from "../../../types/sections";
 import { toHtml } from "../../../lib/html";
-import { templateUrl } from "@/lib/utils";
-import { isBuildMode } from "../../../lib/buildMode";
 import {
   Card,
   CardContent,
@@ -41,7 +39,6 @@ const ProductsSection = ({ section }: { section: Section }) => {
   const [buttonStates, setButtonStates] = useState<Record<string, ButtonState>>(
     {}
   );
-  const isBuilder = isBuildMode();
   const buttonTimers = useRef<Record<string, ReturnType<typeof setTimeout>>>(
     {}
   );
@@ -95,12 +92,14 @@ const ProductsSection = ({ section }: { section: Section }) => {
   }
 
   return (
-    <section className="py-16 bg-muted/10">
-      <div className="container mx-auto max-w-6xl px-4">
+    <section className="py-14 md:py-20">
+      <div className="rw-container">
         <div className="mx-auto mb-10 max-w-2xl text-center">
-          <h2 className="text-3xl font-bold tracking-tight">{title}</h2>
+          <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
+            {title}
+          </h2>
           {description && (
-            <p className="mt-3 text-base text-muted-foreground">
+            <p className="mt-4 text-base text-foreground/70">
               {description}
             </p>
           )}
@@ -112,13 +111,16 @@ const ProductsSection = ({ section }: { section: Section }) => {
           </div>
         )}
 
-        <div className="grid gap-6 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
+        <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           {(loading ? Array.from({ length: limit || 3 }) : products).map(
             (product: ProductSummary, index: number) => {
               if (loading) {
                 return (
-                  <Card key={`placeholder-${index}`} className="animate-pulse">
-                    <CardHeader className="h-52 bg-muted/60" />
+                  <Card
+                    key={`placeholder-${index}`}
+                    className="rw-card animate-pulse overflow-hidden"
+                  >
+                    <CardHeader className="h-52 bg-muted/40" />
                     <CardContent className="space-y-4">
                       <div className="h-4 w-1/2 rounded bg-muted/80" />
                       <div className="h-3 w-1/3 rounded bg-muted/70" />
@@ -212,7 +214,7 @@ const ProductsSection = ({ section }: { section: Section }) => {
               return (
                 <Card
                   key={product?._id || index}
-                  className="flex h-full flex-col overflow-hidden"
+                  className="rw-card flex h-full flex-col overflow-hidden"
                 >
                   <CardHeader className="p-0">
                     <div className="relative aspect-square w-full overflow-hidden bg-muted">
@@ -221,7 +223,7 @@ const ProductsSection = ({ section }: { section: Section }) => {
                           src={imageUrl}
                           alt={product?.name ?? "Product"}
                           fill
-                          className="object-cover transition-transform duration-300 hover:scale-105"
+                          className="object-cover"
                         />
                       ) : (
                         <div className="flex aspect-square w-full  items-center justify-center text-muted-foreground">
@@ -259,14 +261,10 @@ const ProductsSection = ({ section }: { section: Section }) => {
                       )}
                     </div>
                   </CardContent>
-                  <CardFooter className="block md:flex items-center justify-end gap-2 border-t bg-muted/40 p-4">
-                    <Button asChild variant="default" size="sm">
+                  <CardFooter className="block md:flex items-center justify-end gap-2 border-t bg-white/40 p-4">
+                    <Button asChild variant="default" size="sm" className="rounded-none">
                       <Link
-                        href={
-                          isBuilder
-                            ? templateUrl(`/product&productId=${product._id}`)
-                            : `/products/${product._id}`
-                        }
+                        href={`/products/${product._id}`}
                       >
                         View product
                       </Link>
@@ -274,6 +272,7 @@ const ProductsSection = ({ section }: { section: Section }) => {
                     <Button
                       variant="outline"
                       size="sm"
+                      className="rounded-none"
                       disabled={!inStock || !cartProductId || isAdding}
                       onClick={handleAddToCart}
                     >
@@ -291,11 +290,9 @@ const ProductsSection = ({ section }: { section: Section }) => {
         </div>
 
         <div className="mt-10 text-center">
-          <Button asChild variant="outline">
-            <Link href={isBuilder ? templateUrl("/products") : "/products"}>
+          <Link href="/products" className="rw-btn-primary">
               Browse all products
-            </Link>
-          </Button>
+          </Link>
         </div>
       </div>
     </section>

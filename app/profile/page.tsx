@@ -43,11 +43,11 @@ type User = {
 };
 
 const SIDEBAR_ITEMS = [
-  { id: "profile", label: "Хувийн мэдээлэл" },
-  { id: "orders", label: "Захиалгууд" },
-  { id: "wishlist", label: "Хүслийн жагсаалт" },
-  { id: "viewed", label: "Үзсэн" },
-  { id: "security", label: "Нууц үг" },
+  { id: "profile", label: "Account information" },
+  { id: "orders", label: "Reservations" },
+  { id: "wishlist", label: "Saved rooms" },
+  { id: "viewed", label: "Recently viewed" },
+  { id: "security", label: "Security" },
   { id: "logout", label: "Гарах" },
 ] as const;
 
@@ -418,7 +418,7 @@ export default function ProfilePage() {
   }
 
   if (error) {
-    redirect(templateUrl("/login"));
+    redirect("/auth/login");
   }
 
   if (!user) {
@@ -427,16 +427,18 @@ export default function ProfilePage() {
         <Card className="w-full max-w-md">
           <CardHeader className="space-y-2 text-center">
             <CardTitle className="text-xl font-semibold">
-              Та нэвтрээгүй байна
+              Please sign in
             </CardTitle>
-            <CardDescription>Профайл харахын тулд нэвтэрнэ үү.</CardDescription>
+            <CardDescription>
+              Sign in to manage your reservations and account.
+            </CardDescription>
           </CardHeader>
           <CardFooter className="justify-center gap-3">
             <Button asChild variant="default">
-              <Link href={templateUrl("/login")}>Нэвтрэх</Link>
+              <Link href="/auth/login">Sign in</Link>
             </Button>
             <Button asChild variant="outline">
-              <Link href={templateUrl("/register")}>Бүртгүүлэх</Link>
+              <Link href="/auth/register">Create account</Link>
             </Button>
           </CardFooter>
         </Card>
@@ -445,35 +447,36 @@ export default function ProfilePage() {
   }
 
   const cardTitleMap: Record<SidebarKey, string> = {
-    profile: "Хувийн мэдээлэл",
-    orders: "Захиалгын түүх",
-    wishlist: "Хүслийн жагсаалт",
-    viewed: "Үзсэн бүтээгдэхүүнүүд",
-    security: "Нууц үг солих",
+    profile: "Account information",
+    orders: "Reservation history",
+    wishlist: "Saved rooms",
+    viewed: "Recently viewed rooms",
+    security: "Security",
     logout: "",
   };
 
   const cardDescriptionMap: Record<SidebarKey, string> = {
-    profile: "Цахим худалдаанд ашиглах хувийн мэдээллээ шинэчлэх боломжтой.",
-    orders: "Та хийсэн худалдан авалтын захиалгуудыг эндээс харах боломжтой.",
-    wishlist:
-      "Та сонирхож буй бараануудаа энд хадгалж, дараа нь худалдан авах боломжтой.",
-    viewed: "Сүүлийн үед үзсэн бараанууд энд хадгалагдана.",
-    security: "Нууц үгээ шинэчилж, аюулгүй байдлаа хангаарай.",
+    profile: "Update your personal details and contact information.",
+    orders: "Review your past reservations and payment status.",
+    wishlist: "Save rooms you like and revisit them later.",
+    viewed: "Rooms you recently explored will show up here.",
+    security: "Update your password to keep your account secure.",
     logout: "",
   };
 
   const cardTitle = cardTitleMap[activeTab] || "Хувийн мэдээлэл";
   const cardDescription =
     cardDescriptionMap[activeTab] ||
-    "Цахим худалдаанд ашиглах хувийн мэдээллээ шинэчлэх боломжтой.";
+    "Update your personal details and contact information.";
 
   return (
     <div className="min-h-screen bg-muted/10 px-4 py-10 sm:px-6 lg:px-10">
-      <div className="mx-auto w-full space-y-6">
+      <div className="rw-container space-y-6">
         <div className="space-y-1">
-          <h1 className="text-2xl font-bold tracking-tight">Хувийн мэдээлэл</h1>
-          <p className="text-sm text-muted-foreground">Мэдээлэл засах</p>
+          <h1 className="text-2xl font-bold tracking-tight">My profile</h1>
+          <p className="text-sm text-muted-foreground">
+            Manage your account preferences and reservations.
+          </p>
         </div>
         <div className="grid gap-6 lg:grid-cols-[220px_1fr]">
           <ProfileSidebar
@@ -483,7 +486,7 @@ export default function ProfilePage() {
           />
           <section className="space-y-6">
             {renderSummary()}
-            <Card className="border bg-white shadow-sm">
+            <Card className="rw-card border bg-white/60 shadow-sm">
               <CardHeader>
                 <CardTitle className="text-lg font-semibold">
                   {cardTitle}

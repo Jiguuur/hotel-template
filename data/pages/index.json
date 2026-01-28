@@ -27,38 +27,12 @@
             "title": "Work where you are",
             "description": "",
             "image": "erxes-saas/6bBasRIda7tz1SoolWbkTpexels-anna-nekrashevich-8532928.jpg",
-            "link": { "type": "product", "value": "whI2KFfebaxIyJR_ck6CA" }
+            "link": {
+              "type": "product",
+              "value": "whI2KFfebaxIyJR_ck6CA"
+            }
           }
         ]
-      }
-    },
-    {
-      "type": "productCategories",
-      "content": "productCategories",
-      "order": 1,
-      "contentType": "posc:productCategories",
-      "contentTypeId": "posc:productCategories",
-      "config": {
-        "title": "Browse categories",
-        "description": "",
-        "categories": [
-          "OTr9U5UgFgOjx0lwbd0AU",
-          "z_iEx8ThDcY9yrIxf3osS",
-          "L2ETU8EWFdhcjkl4TzHgm"
-        ]
-      }
-    },
-    {
-      "type": "products",
-      "content": "products",
-      "order": 2,
-      "contentType": "posc:products",
-      "contentTypeId": "posc:products",
-      "config": {
-        "limit": 8,
-        "title": "Latest products",
-        "description": "",
-        "categoryId": "L2ETU8EWFdhcjkl4TzHgm"
       }
     }
   ]

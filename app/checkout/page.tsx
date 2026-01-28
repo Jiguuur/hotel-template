@@ -29,7 +29,7 @@ import { Minus, Plus, Trash2 } from "lucide-react";
 import { templateUrl } from "../../lib/utils";
 import useClientPortal from "../../hooks/useClientPortal";
 
-const STEP_TITLES = ["Review Cart", "Delivery Details", "Confirm & Pay"];
+const STEP_TITLES = ["Review Reservation", "Guest Details", "Confirm & Pay"];
 
 const formatCurrency = (value: number) =>
   `₮${Math.round(value).toLocaleString()}`;
@@ -137,7 +137,7 @@ const CheckoutPage = () => {
 
   useEffect(() => {
     if (currentStep === 2 && !erxesCustomerId) {
-      router.push(templateUrl("/login"));
+      router.push("/auth/login");
     }
   }, [currentStep, erxesCustomerId, router]);
 
@@ -398,9 +398,9 @@ const CheckoutPage = () => {
   const renderCartStep = () => (
     <Card>
       <CardHeader>
-        <CardTitle>Сагсны бараанууд</CardTitle>
+        <CardTitle>Reservation summary</CardTitle>
         <CardDescription>
-          Захиалгаа баталгаажуулахын өмнө бараануудаа шалгана уу.
+          Өрөө захиалгаа баталгаажуулахын өмнө сонголтоо шалгана уу.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -408,7 +408,7 @@ const CheckoutPage = () => {
           <div className="rounded-md border border-dashed border-border p-6 text-center text-sm text-muted-foreground">
             Таны сагс хоосон байна.{" "}
             <Link href="/products" className="text-primary underline">
-              Бараа хайх
+              Өрөө харах
             </Link>
           </div>
         )}
@@ -483,7 +483,7 @@ const CheckoutPage = () => {
                 </div>
                 <div className="flex items-center gap-2">
                   <Button asChild variant="ghost" size="sm">
-                    <Link href={`/products/${item.id}`}>Дэлгэрэнгүй</Link>
+                    <Link href={`/products/${item.id}`}>Өрөөний дэлгэрэнгүй</Link>
                   </Button>
                   <Button
                     variant="ghost"
@@ -505,7 +505,7 @@ const CheckoutPage = () => {
       </CardContent>
       <CardFooter className="flex flex-col items-end gap-3 sm:flex-row sm:justify-between">
         <div className="flex items-center gap-3 text-sm">
-          <Badge variant="secondary">{totalItems} бараа</Badge>
+          <Badge variant="secondary">{totalItems} room</Badge>
           <span className="font-semibold text-foreground">
             Нийт: {formatCurrency(totalPrice)}
           </span>
@@ -533,15 +533,15 @@ const CheckoutPage = () => {
     <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
       <Card>
         <CardHeader>
-          <CardTitle>Хүргэлтийн мэдээлэл</CardTitle>
+          <CardTitle>Guest details</CardTitle>
           <CardDescription>
-            Хүргүүлэх хаяг, холбоо барих мэдээллээ оруулна уу.
+            Зочны мэдээлэл болон холбоо барих мэдээллээ оруулна уу.
           </CardDescription>
         </CardHeader>
         <CardContent>
           {!erxesCustomerId && (
             <div className="mb-4 rounded-md border border-destructive/40 bg-destructive/10 p-4 text-sm text-destructive">
-              Хүргэлтийн мэдээлэл оруулахын тулд{" "}
+              Мэдээллээ оруулахын тулд{" "}
               <Link href="/auth/login" className="underline">
                 эхлээд нэвтэрнэ үү
               </Link>
@@ -552,7 +552,7 @@ const CheckoutPage = () => {
             <section className="space-y-4">
               <div>
                 <h3 className="text-base font-semibold text-foreground">
-                  Захиалагчийн мэдээлэл
+                  Guest information
                 </h3>
                 <p className="text-sm text-muted-foreground">
                   Нэр болон холбоо барих мэдээллээ зөв оруулна уу.
@@ -679,10 +679,10 @@ const CheckoutPage = () => {
             <section className="space-y-4">
               <div>
                 <h3 className="text-base font-semibold text-foreground">
-                  Хүргэлтийн хаяг
+                  Additional notes
                 </h3>
                 <p className="text-sm text-muted-foreground">
-                  Хаягаа дэлгэрэнгүй оруулснаар хүргэлт алдаагүй очих болно.
+                  Тусгай хүсэлт (орой check-in, нэмэлт ор гэх мэт) байвал бичнэ үү.
                 </p>
               </div>
               <div className="grid gap-3 sm:grid-cols-3">
@@ -765,14 +765,14 @@ const CheckoutPage = () => {
                 })}
               </div>
               <div className="grid gap-2">
-                <Label htmlFor="notes">Нэмэлт тэмдэглэл</Label>
+                <Label htmlFor="notes">Special requests</Label>
                 <Textarea
                   id="notes"
                   name="notes"
                   value={contactState.notes}
                   onChange={handleFieldChange}
                   rows={4}
-                  placeholder="Хүргэлтийн хуваарь, үүдний код зэрэг мэдээллийг бичнэ үү."
+                  placeholder="Жишээ: Late check-in, high floor, extra pillow..."
                 />
               </div>
             </section>
@@ -997,10 +997,10 @@ const CheckoutPage = () => {
     <div className="mx-auto max-w-5xl space-y-6 px-4 py-10">
       <header className="space-y-1">
         <h1 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
-          Захиалгын төлбөр
+          Reservation
         </h1>
         <p className="text-sm text-muted-foreground">
-          Захиалгын мэдээллээ баталгаажуулж, төлбөр төлөх алхамд шилжинэ үү.
+          Өрөө захиалгын мэдээллээ баталгаажуулаад төлбөрийн алхам руу орно уу.
         </p>
       </header>
 

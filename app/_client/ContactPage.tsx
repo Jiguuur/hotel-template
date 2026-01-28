@@ -12,7 +12,7 @@ export default function ContactPage() {
   const PageContent = usePage(pageName);
 
   return (
-    <div className="container mx-auto px-4 py-12">
+    <div className="rw-container py-12 md:py-16">
       {/* <div className="mb-12">
         <Card className="overflow-hidden">
           <div className="h-[300px] w-full">

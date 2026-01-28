@@ -6,8 +6,7 @@ import Link from "next/link";
 import { Section } from "../../../types/sections";
 import authQueries from "../../../graphql/auth/queries";
 import orderQueries from "../../../graphql/order/queries";
-import { getFileUrl, templateUrl } from "@/lib/utils";
-import { isBuildMode } from "../../../lib/buildMode";
+import { getFileUrl } from "@/lib/utils";
 import EmptyState from "@/components/common/EmptyState";
 import {
   Card,
@@ -42,11 +41,10 @@ const formatNumber = (value?: number | null) => {
 };
 
 const LastViewedProductsSection = ({ section }: { section: Section }) => {
-  const title = section.config?.title ?? "Recently viewed products";
+  const title = section.config?.title ?? "Recently viewed rooms";
   const description = section.config?.description ?? "";
   const limit = Math.max(1, Number(section.config?.limit ?? 6));
   const fallbackCustomerId: string | null = section.config?.customerId ?? null;
-  const isBuilder = isBuildMode();
 
   const { data: userData } = useQuery(authQueries.currentUser);
   const resolvedCustomerId =
@@ -72,11 +70,13 @@ const LastViewedProductsSection = ({ section }: { section: Section }) => {
 
   return (
     <section className="bg-background py-16">
-      <div className="container mx-auto max-w-6xl px-4">
+      <div className="rw-container max-w-6xl">
         <div className="mx-auto mb-10 max-w-2xl text-center">
-          <h2 className="text-3xl font-bold tracking-tight">{title}</h2>
+          <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
+            {title}
+          </h2>
           {description && (
-            <p className="mt-3 text-base text-muted-foreground">
+            <p className="mt-4 text-base text-foreground/70">
               {description}
             </p>
           )}
@@ -84,18 +84,18 @@ const LastViewedProductsSection = ({ section }: { section: Section }) => {
 
         {!resolvedCustomerId ? (
           <EmptyState
-            title="Sign in to see recently viewed products"
-            description="Log in to keep track of the items you've explored."
+            title="Sign in to see recently viewed rooms"
+            description="Log in to keep track of the rooms you've explored."
           />
         ) : error ? (
           <div className="rounded-md border border-destructive/40 bg-destructive/10 p-4 text-sm text-destructive">
-            Unable to load recently viewed products right now. Please try again
+            Unable to load recently viewed rooms right now. Please try again
             later.
           </div>
         ) : !loading && viewedItems.length === 0 ? (
           <EmptyState
-            title="No viewed products yet"
-            description="Start browsing products to see them appear here."
+            title="No viewed rooms yet"
+            description="Start browsing rooms to see them appear here."
           />
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -125,14 +125,14 @@ const LastViewedProductsSection = ({ section }: { section: Section }) => {
               return (
                 <Card
                   key={entry?._id ?? `viewed-${index}`}
-                  className="flex h-full flex-col overflow-hidden border border-muted/60"
+                  className="rw-card flex h-full flex-col overflow-hidden"
                 >
                   <div className="relative h-48 w-full bg-muted">
                     {imageUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
                         src={imageUrl}
-                        alt={product?.name ?? "Product"}
+                        alt={product?.name ?? "Room"}
                         className="h-full w-full object-cover"
                       />
                     ) : (
@@ -143,7 +143,7 @@ const LastViewedProductsSection = ({ section }: { section: Section }) => {
                   </div>
                   <CardHeader className="space-y-2">
                     <CardTitle className="text-base font-semibold">
-                      {product?.name ?? "Untitled product"}
+                      {product?.name ?? "Room"}
                     </CardTitle>
                     <CardDescription className="line-clamp-2 text-sm">
                       {product?.description ?? "No description provided."}
@@ -151,7 +151,7 @@ const LastViewedProductsSection = ({ section }: { section: Section }) => {
                   </CardHeader>
                   <CardContent className="space-y-3 text-sm">
                     <p className="font-medium text-foreground">
-                      Price: {formatNumber(product?.unitPrice)}
+                      From: {formatNumber(product?.unitPrice)} / night
                     </p>
                     <p className="text-xs text-muted-foreground">
                       Last viewed:{" "}
@@ -161,23 +161,15 @@ const LastViewedProductsSection = ({ section }: { section: Section }) => {
                     </p>
                   </CardContent>
                   <CardFooter className="mt-auto justify-end gap-2 border-t bg-muted/40 p-4">
-                    <Button asChild variant="outline" size="sm">
+                    <Button asChild variant="outline" size="sm" className="rounded-none">
                       <Link
                         href={
-                          isBuilder
-                            ? templateUrl(
-                                `/products${
-                                  product?._id
-                                    ? `?highlight=${product._id}`
-                                    : ""
-                                }`
-                              )
-                            : product?._id
+                          product?._id
                             ? `/products?highlight=${product._id}`
                             : "/products"
                         }
                       >
-                        View product
+                        View room
                       </Link>
                     </Button>
                   </CardFooter>

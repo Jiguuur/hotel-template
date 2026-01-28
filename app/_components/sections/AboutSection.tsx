@@ -2,68 +2,76 @@ import { Button } from "@/components/ui/button";
 import React from "react";
 import Image from "next/image";
 import { Section } from "../../../types/sections";
-import { getFileUrl, templateUrl } from "@/lib/utils";
+import { getFileUrl } from "@/lib/utils";
 import { toHtml } from "../../../lib/html";
-import { isBuildMode } from "../../../lib/buildMode";
 import Link from "next/link";
 
 const AboutSection = ({ section }: { section: Section }) => {
   const isImageLeft = section.config.imagePosition === "left";
-  const isBuilder = isBuildMode();
-  const ctaHref = section.config.primaryCtaUrl
-    ? isBuilder
-      ? templateUrl(section.config.primaryCtaUrl)
-      : section.config.primaryCtaUrl
-    : "#";
+  const ctaHref =
+    typeof section.config.primaryCtaUrl === "string" &&
+    section.config.primaryCtaUrl.startsWith("/")
+      ? section.config.primaryCtaUrl
+      : "#";
 
   return (
-    <section id="about" className="py-16">
-      <div className="container mx-auto px-4">
-        <h2 className="text-3xl font-bold mb-8 text-center">
-          {section.config.title}
-        </h2>
-        <div className="flex flex-wrap items-center">
+    <section id="about" className="py-14 md:py-20">
+      <div className="rw-container">
+        <div className="grid items-center gap-10 md:grid-cols-2">
           {isImageLeft && (
-            <div className="w-full md:w-1/2 mb-8 md:mb-0">
-              {section.config.image && (
-                <Image
-                  src={
-                    getFileUrl(section.config.image.url) ||
-                    section.config.image.initUrl
-                  }
-                  alt="Beautiful landscape"
-                  width={600}
-                  height={600}
-                />
-              )}
+            <div className="rw-card overflow-hidden p-0">
+              <div className="relative aspect-[4/3] w-full bg-muted/40">
+                {section.config.image && (
+                  <Image
+                    src={
+                      getFileUrl(section.config.image.url) ||
+                      section.config.image.initUrl
+                    }
+                    alt={section.config.title || "About image"}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                  />
+                )}
+              </div>
             </div>
           )}
-          <div
-            className={`w-full md:w-1/2 ${isImageLeft ? "md:pl-8" : "md:pr-8"}`}
-          >
-            <p
-              className="text-lg mb-4"
-              dangerouslySetInnerHTML={toHtml(section.config.description)}
-            ></p>
-            {section.config.primaryCtaUrl && (
-              <Link href={ctaHref}>
-                <Button>{section.config.primaryCta}</Button>
-              </Link>
+
+          <div className={isImageLeft ? "md:pl-8" : "md:pr-8"}>
+            <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
+              {section.config.title}
+            </h2>
+            {section.config.description && (
+              <div
+                className="mt-5 text-base leading-relaxed text-foreground/70"
+                dangerouslySetInnerHTML={toHtml(section.config.description)}
+              />
+            )}
+            {section.config.primaryCtaUrl && section.config.primaryCta && (
+              <div className="mt-7">
+                <Link href={ctaHref} className="rw-btn-primary">
+                  {section.config.primaryCta}
+                </Link>
+              </div>
             )}
           </div>
+
           {!isImageLeft && (
-            <div className="w-full md:w-1/2 mb-8 md:mb-0">
-              {section.config.image && (
-                <Image
-                  src={
-                    getFileUrl(section.config.image.url) ||
-                    section.config.image.initUrl
-                  }
-                  alt="Beautiful landscape"
-                  width={600}
-                  height={600}
-                />
-              )}
+            <div className="rw-card overflow-hidden p-0">
+              <div className="relative aspect-[4/3] w-full bg-muted/40">
+                {section.config.image && (
+                  <Image
+                    src={
+                      getFileUrl(section.config.image.url) ||
+                      section.config.image.initUrl
+                    }
+                    alt={section.config.title || "About image"}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                  />
+                )}
+              </div>
             </div>
           )}
         </div>

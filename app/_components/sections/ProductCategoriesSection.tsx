@@ -7,9 +7,8 @@ import { useQuery } from "@apollo/client";
 import ecommerceQueries from "../../../graphql/products/queries";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Section } from "../../../types/sections";
-import { getFileUrl, templateUrl } from "@/lib/utils";
-import { isBuildMode } from "../../../lib/buildMode";
-import EmptyState from "@/components/common/EmptyState";
+import { getFileUrl } from "@/lib/utils";
+import EmptyState from "@../../../components/common/EmptyState";
 
 type ProductCategory = {
   _id: string;
@@ -23,9 +22,8 @@ type ProductCategory = {
 
 const ProductCategoriesSection = ({ section }: { section: Section }) => {
   const selectedCategories: string[] = section.config?.categories ?? [];
-  const title = section.config?.title ?? "Featured categories";
+  const title = section.config?.title ?? "Room categories";
   const description = section.config?.description ?? "";
-  const isBuilder = isBuildMode();
 
   const { data, loading, error } = useQuery(
     ecommerceQueries.productCategories,
@@ -51,24 +49,25 @@ const ProductCategoriesSection = ({ section }: { section: Section }) => {
   if (!loading && !error && categories.length === 0) {
     return (
       <section className="py-16">
-        <div className="container mx-auto max-w-5xl px-4">
+        <div className="rw-container max-w-5xl">
           <EmptyState
             title="No categories selected"
-            description="Add product categories in the editor to feature them here."
+            description="Add room categories in the editor to feature them here."
           />
         </div>
       </section>
     );
   }
-  console.log(categories, "cattt");
 
   return (
     <section className="py-16">
-      <div className="container mx-auto max-w-6xl px-4">
+      <div className="rw-container max-w-6xl">
         <div className="mx-auto mb-10 max-w-2xl text-center">
-          <h2 className="text-3xl font-bold tracking-tight">{title}</h2>
+          <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
+            {title}
+          </h2>
           {description && (
-            <p className="mt-3 text-base text-muted-foreground">
+            <p className="mt-4 text-base text-foreground/70">
               {description}
             </p>
           )}
@@ -85,8 +84,11 @@ const ProductCategoriesSection = ({ section }: { section: Section }) => {
             (category: any, index) => {
               if (loading) {
                 return (
-                  <Card key={`placeholder-${index}`} className="animate-pulse">
-                    <CardHeader className="h-48 bg-muted/60" />
+                  <Card
+                    key={`placeholder-${index}`}
+                    className="rw-card animate-pulse overflow-hidden"
+                  >
+                    <CardHeader className="h-48 bg-muted/40" />
                     <CardContent className="space-y-3">
                       <div className="h-4 w-1/2 rounded bg-muted/80" />
                       <div className="h-3 w-full rounded bg-muted/60" />
@@ -106,7 +108,7 @@ const ProductCategoriesSection = ({ section }: { section: Section }) => {
               }
 
               return (
-                <Card key={category._id} className="overflow-hidden">
+                <Card key={category._id} className="rw-card overflow-hidden">
                   <CardHeader className="p-0">
                     {imageUrl ? (
                       <div className="relative h-48 w-full overflow-hidden bg-muted">
@@ -114,7 +116,7 @@ const ProductCategoriesSection = ({ section }: { section: Section }) => {
                           src={imageUrl}
                           alt={category.name}
                           fill
-                          className="object-cover transition-transform duration-300 hover:scale-105"
+                          className="object-cover"
                         />
                       </div>
                     ) : null}
@@ -131,19 +133,13 @@ const ProductCategoriesSection = ({ section }: { section: Section }) => {
                     <div className="pt-3">
                       <Link
                         href={
-                          isBuilder
-                            ? `${templateUrl("/products")}${
-                                category._id
-                                  ? `&categoryId=${category._id}`
-                                  : ""
-                              }`
-                            : category._id
+                          category._id
                             ? `/products?categoryId=${category._id}`
                             : "/products"
                         }
-                        className="text-sm font-medium text-primary underline-offset-4 hover:underline"
+                        className="rw-link underline underline-offset-4"
                       >
-                        View products
+                        View rooms
                       </Link>
                     </div>
                   </CardContent>

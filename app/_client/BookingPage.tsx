@@ -19,7 +19,6 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useCart } from "../../lib/CartContext";
-import { templateUrl } from "../../lib/utils";
 
 const parsePipelineConfig = (value: unknown) => {
   if (!value) {
@@ -200,7 +199,7 @@ const BookingPage = () => {
 
       notifyCartOpen();
       if (goToCheckout) {
-        router.push(templateUrl("/checkout"));
+        router.push("/checkout");
       }
     } catch (error) {
       console.error("Failed to add room to cart", error);

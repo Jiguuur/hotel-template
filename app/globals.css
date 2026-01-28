@@ -4,8 +4,9 @@
 
 @layer base {
   :root {
-    --background: #fff;
-    --primary: #000;
+    /* Rosewood-like defaults (can be overridden by CP styles) */
+    --background: #f6f0e6; /* warm cream */
+    --primary: #1f3b2c; /* deep green (CTA) */
     --font-body: "Inter", sans-serif;
     --font-heading: "Inter", sans-serif;
     --foreground: 240 10% 3.9%;
@@ -18,8 +19,8 @@
     --secondary-foreground: 240 5.9% 10%;
     --muted: 240 4.8% 95.9%;
     --muted-foreground: 240 3.8% 46.1%;
-    --accent: #f4f4f5;
-    --accent-foreground: #0f172a;
+    --accent: #efe6d8; /* subtle cream accent */
+    --accent-foreground: #111827;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
     --border: 240 5.9% 90%;
@@ -75,5 +76,24 @@
   h5,
   h6 {
     font-family: var(--font-heading, var(--font-body, Arial, Helvetica, sans-serif));
+  }
+}
+
+@layer components {
+  .rw-container {
+    @apply mx-auto w-full max-w-6xl px-4;
+  }
+  .rw-h1 {
+    @apply text-4xl font-semibold tracking-tight text-foreground md:text-6xl;
+    font-family: var(--font-heading, var(--font-body, Arial, Helvetica, sans-serif));
+  }
+  .rw-link {
+    @apply text-sm font-medium text-foreground/80 hover:text-foreground transition-colors;
+  }
+  .rw-card {
+    @apply rounded-2xl border border-border bg-white/60 shadow-sm backdrop-blur;
+  }
+  .rw-btn-primary {
+    @apply inline-flex items-center justify-center rounded-none bg-primary px-5 py-3 text-sm font-semibold text-white hover:opacity-95;
   }
 }

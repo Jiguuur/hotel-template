@@ -34,7 +34,7 @@ const ProfileOrdersTab = ({ orders, loading }: ProfileOrdersTabProps) => {
   if (loading) {
     return (
       <p className="text-sm text-muted-foreground">
-        Захиалгуудыг ачааллаж байна…
+        Loading reservations…
       </p>
     );
   }
@@ -42,7 +42,7 @@ const ProfileOrdersTab = ({ orders, loading }: ProfileOrdersTabProps) => {
   if (!orders?.length) {
     return (
       <p className="text-sm text-muted-foreground">
-        Таны захиалгын түүх хоосон байна.
+        You don&apos;t have any reservations yet.
       </p>
     );
   }
@@ -50,24 +50,24 @@ const ProfileOrdersTab = ({ orders, loading }: ProfileOrdersTabProps) => {
   return (
     <div className="space-y-4">
       {orders.map((order) => (
-        <Card key={order._id} className="border border-muted">
+        <Card key={order._id} className="rw-card border border-muted">
           <CardHeader className="flex flex-row items-center justify-between gap-3">
             <div>
               <CardTitle className="text-base font-semibold">
-                Захиалга #{order.number ?? order._id.slice(-6)}
+                Reservation #{order.number ?? order._id.slice(-6)}
               </CardTitle>
               <CardDescription>
                 {order.createdAt
                   ? new Date(order.createdAt).toLocaleString()
                   : "—"}{" "}
-                · Нийт:{" "}
+                · Total:{" "}
                 <span className="font-medium text-foreground">
                   ₮{Number(order.totalAmount || 0).toLocaleString()}
                 </span>
               </CardDescription>
             </div>
             <Badge variant="outline">
-              {order.status ?? "Төлөв тодорхойгүй"}
+              {order.status ?? "Status unknown"}
             </Badge>
           </CardHeader>
           <CardContent className="grid gap-3 md:grid-cols-3">
@@ -85,7 +85,7 @@ const ProfileOrdersTab = ({ orders, loading }: ProfileOrdersTabProps) => {
                       // eslint-disable-next-line @next/next/no-img-element -- static preview
                       <img
                         src={imageUrl}
-                        alt={item?.productName ?? "Product"}
+                        alt={item?.productName ?? "Room"}
                         className="h-full w-full object-cover"
                       />
                     ) : (
@@ -96,10 +96,10 @@ const ProfileOrdersTab = ({ orders, loading }: ProfileOrdersTabProps) => {
                   </div>
                   <div className="flex flex-1 flex-col justify-between text-sm">
                     <p className="font-medium">
-                      {item?.productName ?? "Бараа"}
+                      {item?.productName ?? "Room"}
                     </p>
                     <p className="text-xs text-muted-foreground">
-                      Тоо: {item?.count ?? 1}
+                      Qty: {item?.count ?? 1}
                     </p>
                   </div>
                 </div>
@@ -108,7 +108,7 @@ const ProfileOrdersTab = ({ orders, loading }: ProfileOrdersTabProps) => {
           </CardContent>
           <CardFooter className="flex justify-end">
             <Button variant="outline" size="sm">
-              Дэлгэрэнгүй харах
+              View details
             </Button>
           </CardFooter>
         </Card>

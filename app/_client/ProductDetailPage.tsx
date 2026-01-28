@@ -31,7 +31,6 @@ import authQueries from "../../graphql/auth/queries";
 import productMutations from "../../graphql/products/mutations";
 import ecommerceQueries from "../../graphql/ecommerce/queries";
 import ecommerceMutations from "../../graphql/ecommerce/mutations";
-import { templateUrl } from "@/lib/utils";
 import { isBuildMode } from "../../lib/buildMode";
 import {
   ProductReviews,
@@ -65,7 +64,7 @@ const SummaryItem = ({ label, value }: { label: string; value: string }) => (
   </Card>
 );
 
-const LAST_VIEWED_STORAGE_KEY = "wb:lastViewedProducts";
+const LAST_VIEWED_STORAGE_KEY = "wb:lastViewedRooms";
 const MAX_LOCAL_LAST_VIEWED = 20;
 type ButtonState = "idle" | "adding" | "added";
 
@@ -305,7 +304,7 @@ export default function ProductDetailPage({
         );
       }
     } catch (error) {
-      console.warn("Failed to read last viewed products from storage", error);
+      console.warn("Failed to read last viewed rooms from storage", error);
     }
     return [];
   }, []);
@@ -434,7 +433,7 @@ export default function ProductDetailPage({
             },
           });
         } catch (error) {
-          console.warn("Failed to update last viewed products", error);
+          console.warn("Failed to update last viewed rooms", error);
         }
       };
       run();
@@ -516,11 +515,11 @@ export default function ProductDetailPage({
     <div className="mx-auto container px-4 py-10">
       <Button variant="ghost" asChild className="mb-6 w-fit">
         <Link
-          href={isBuilder ? templateUrl("/products") : "/products"}
+          href="/products"
           className="flex items-center gap-2"
         >
           <ArrowLeft className="h-4 w-4" />
-          Back to products
+          Back to rooms
         </Link>
       </Button>
 
@@ -537,7 +536,7 @@ export default function ProductDetailPage({
           {hasError && (
             <Card className="mb-6 border-destructive/40 bg-destructive/10">
               <CardContent className="p-6 text-sm text-destructive">
-                Unable to load this product right now. Please try again later.
+                Unable to load this room right now. Please try again later.
               </CardContent>
             </Card>
           )}
@@ -556,7 +555,7 @@ export default function ProductDetailPage({
           {!isLoading && !product && !hasError && (
             <Card>
               <CardContent className="p-6 text-sm text-muted-foreground">
-                Product not found.
+                Room not found.
               </CardContent>
             </Card>
           )}
@@ -646,7 +645,7 @@ export default function ProductDetailPage({
                     </Badge>
                   )}
                   <h1 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
-                    {product.name ?? "Untitled product"}
+                    {product.name ?? "Room"}
                   </h1>
                   <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
                     {product.code && <span>Code: {product.code}</span>}
@@ -677,7 +676,7 @@ export default function ProductDetailPage({
                     {reviewTotal > 0 && <span>({reviewTotal} reviews)</span>}
                   </div>
                   <Badge variant={inStock ? "default" : "secondary"}>
-                    {inStock ? "In stock" : "Out of stock"}
+                    {inStock ? "Available" : "Unavailable"}
                   </Badge>
                 </div>
 
@@ -711,10 +710,10 @@ export default function ProductDetailPage({
                     onClick={handleAddToCart}
                   >
                     {buttonState === "adding"
-                      ? "Adding..."
+                      ? "Reserving..."
                       : buttonState === "added"
-                      ? "Added to cart"
-                      : "Add to cart"}
+                      ? "Reserved"
+                      : "RESERVE"}
                   </Button>
                   <Button
                     variant="outline"
@@ -723,9 +722,9 @@ export default function ProductDetailPage({
                     asChild
                   >
                     <Link
-                      href={isBuilder ? templateUrl("/products") : "/products"}
+                      href="/booking"
                     >
-                      Continue shopping
+                      View availability
                     </Link>
                   </Button>
                   <Button
@@ -806,11 +805,7 @@ export default function ProductDetailPage({
                   You might also like
                 </h2>
                 <Button variant="ghost" asChild>
-                  <Link
-                    href={isBuilder ? templateUrl("/products") : "/products"}
-                  >
-                    View all
-                  </Link>
+                  <Link href="/products">View all</Link>
                 </Button>
               </div>
 
@@ -856,7 +851,7 @@ export default function ProductDetailPage({
                         <Link
                           href={
                             isBuilder
-                              ? templateUrl(`/products/${item._id}`)
+                              ? `/products/${item._id}`
                               : `/products/${item._id}`
                           }
                         >

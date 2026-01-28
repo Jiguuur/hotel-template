@@ -222,12 +222,12 @@ const PaymentPage = () => {
           <CardHeader>
             <CardTitle>Төлбөрийн мэдээлэл алга</CardTitle>
             <CardDescription>
-              Таны сагс хоосон байна. Эхлээд бараа нэмнэ үү.
+              Таны захиалга хоосон байна. Эхлээд өрөө сонгоно уу.
             </CardDescription>
           </CardHeader>
           <CardFooter>
             <Button asChild>
-              <Link href="/products">Бараа үзэх</Link>
+              <Link href="/products">Өрөө үзэх</Link>
             </Button>
           </CardFooter>
         </Card>
@@ -249,11 +249,11 @@ const PaymentPage = () => {
         </Button>
         <div>
           <h1 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
-            Төлбөрийн төв
+            Reservation payment
           </h1>
           <p className="text-sm text-muted-foreground">
-            Захиалгын төлбөрөө төлөхийн тулд төлбөрийн хэлбэрээ сонгон, холбоос
-            үүсгэнэ үү.
+            Өрөө захиалгын төлбөрөө төлөхийн тулд төлбөрийн хэлбэрээ сонгон,
+            холбоос үүсгэнэ үү.
           </p>
         </div>
       </header>
@@ -409,7 +409,7 @@ const PaymentPage = () => {
           {parsedDeliveryInfo && (
             <Card>
               <CardHeader>
-                <CardTitle>Хүргэлтийн мэдээлэл</CardTitle>
+                <CardTitle>Guest details</CardTitle>
               </CardHeader>
               <CardContent className="space-y-2 text-sm text-muted-foreground">
                 <p>
@@ -418,13 +418,7 @@ const PaymentPage = () => {
                 </p>
                 {parsedDeliveryInfo.phone && <p>{parsedDeliveryInfo.phone}</p>}
                 {parsedDeliveryInfo.email && <p>{parsedDeliveryInfo.email}</p>}
-                <p>
-                  {parsedDeliveryInfo.city}
-                  {parsedDeliveryInfo.district
-                    ? `, ${parsedDeliveryInfo.district}`
-                    : ""}
-                </p>
-                {parsedDeliveryInfo.street && <p>{parsedDeliveryInfo.street}</p>}
+                {parsedDeliveryInfo.notes && <p>{parsedDeliveryInfo.notes}</p>}
               </CardContent>
             </Card>
           )}
